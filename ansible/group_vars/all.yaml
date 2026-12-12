@@ -1,0 +1,21 @@
+---
+# Variables shared by every playbook (loaded automatically by Ansible).
+
+# --- Images ---
+dockerhub_user: YOUR_DOCKERHUB_USERNAME   # CHANGE THIS
+image_tag: latest
+
+# --- Ports ---
+vote_port: 80          # host port of Vote (open in frontend-sg)
+result_port: 8081      # host port of Result (open in frontend-sg)
+redis_port: 6379
+postgres_port: 5432
+
+# --- Database (sample credentials only; the repo is public, never use a real password) ---
+postgres_user: postgres
+postgres_password: postgres
+postgres_db: postgres
+
+# --- Addresses, taken from inventory.ini so they are written in one place ---
+redis_host: "{{ hostvars['backend'].ansible_host }}"
+db_host: "{{ hostvars['db'].ansible_host }}"

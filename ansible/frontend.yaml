@@ -1,0 +1,36 @@
+---
+# Frontend tier: Vote + Result
+- name: Deploy Vote and Result
+  hosts: frontend
+  become: true
+  tasks:
+    - name: Pull the Vote and Result images
+      community.docker.docker_image:
+        name: "{{ dockerhub_user }}/{{ item }}:{{ image_tag }}"
+        source: pull
+        force_source: true
+      loop:
+        - vote
+        - result
+
+    - name: Run the Vote container
+      community.docker.docker_container:
+        name: vote
+        image: "{{ dockerhub_user }}/vote:{{ image_tag }}"
+        state: started
+        restart_policy: unless-stopped
+        env:
+          REDIS_HOST: "{{ redis_host }}"      # CHECK the variable name in docker-compose.yml
+        ports:
+          - "{{ vote_port }}:80"
+
+    - name: Run the Result container
+      community.docker.docker_container:
+        name: result
+        image: "{{ dockerhub_user }}/result:{{ image_tag }}"
+        state: started
+        restart_policy: unless-stopped
+        env:
+          POSTGRES_HOST: "{{ db_host }}"      # CHECK the variable name in docker-compose.yml
+        ports:
+          - "{{ result_port }}:80"            # host port -> container port 80

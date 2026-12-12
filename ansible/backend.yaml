@@ -1,0 +1,30 @@
+---
+# Backend tier: Redis + Worker
+- name: Deploy Redis and the Worker
+  hosts: backend
+  become: true
+  tasks:
+    - name: Run the Redis container
+      community.docker.docker_container:
+        name: redis
+        image: redis:alpine
+        state: started
+        restart_policy: unless-stopped
+        ports:
+          - "{{ redis_port }}:6379"
+
+    - name: Pull the Worker image
+      community.docker.docker_image:
+        name: "{{ dockerhub_user }}/worker:{{ image_tag }}"
+        source: pull
+        force_source: true
+
+    - name: Run the Worker container
+      community.docker.docker_container:
+        name: worker
+        image: "{{ dockerhub_user }}/worker:{{ image_tag }}"
+        state: started
+        restart_policy: unless-stopped
+        env:
+          REDIS_HOST: "{{ redis_host }}"      # CHECK the variable names in docker-compose.yml
+          POSTGRES_HOST: "{{ db_host }}"      # CHECK the variable names in docker-compose.yml

@@ -1,0 +1,14 @@
+---
+# Full deployment: Docker everywhere, then each tier in order
+# (database first, then backend, then frontend).
+# Run with: ansible-playbook site.yaml
+
+- name: Install Docker on every host
+  hosts: all
+  become: true
+  roles:
+    - docker
+
+- ansible.builtin.import_playbook: db.yaml
+- ansible.builtin.import_playbook: backend.yaml
+- ansible.builtin.import_playbook: frontend.yaml

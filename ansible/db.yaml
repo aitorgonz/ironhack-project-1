@@ -1,0 +1,20 @@
+---
+# Database tier: PostgreSQL
+- name: Deploy PostgreSQL
+  hosts: db
+  become: true
+  tasks:
+    - name: Run the PostgreSQL container
+      community.docker.docker_container:
+        name: db
+        image: postgres:15-alpine
+        state: started
+        restart_policy: unless-stopped
+        env:
+          POSTGRES_USER: "{{ postgres_user }}"
+          POSTGRES_PASSWORD: "{{ postgres_password }}"
+          POSTGRES_DB: "{{ postgres_db }}"
+        ports:
+          - "{{ postgres_port }}:5432"
+        volumes:
+          - db-data:/var/lib/postgresql/data   # keeps the votes if the container is recreated
