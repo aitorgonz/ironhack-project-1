@@ -42,7 +42,7 @@ resource "aws_internet_gateway" "igw" {
 
 # Elastic IP for the NAT gateway (a fixed public address)
 resource "aws_eip" "nat" {
-  domain     = "vpc"
+  domain = "vpc"
 
   tags = merge(var.common_tags, { Name = "${var.project_name}-nat-eip" })
 }

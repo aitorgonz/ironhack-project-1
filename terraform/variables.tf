@@ -23,7 +23,7 @@ variable "common_tags" {
   default = {
     Project = "ironhack-project-1"
     Managed = "terraform"
-    Owner = "Aitor"
+    Owner   = "Aitor"
   }
 }
 
